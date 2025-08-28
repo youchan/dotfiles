@@ -79,6 +79,7 @@ zstyle ':completion:*:*:git:*' script ~/.zsh/git-completion.bash
 fpath=(~/.zsh $fpath)
 
 autoload -Uz compinit && compinit
+autoload -U +X bashcompinit && bashcompinit
 
 function vp() {
     vim `find . -name "*.$1" | peco`
@@ -143,8 +144,6 @@ fi
 export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:/opt/homebrew/opt/mysql@8.4/bin:$PATH"
 export LDFLAGS="-L/opt/homebrew/opt/mysql@8.4/lib"
 
-autoload -U +X bashcompinit && bashcompinit
-
 export WASMTIME_HOME="$HOME/.wasmtime"
 
 # deno
@@ -157,4 +156,4 @@ export DENO_INSTALL="$HOME/.deno"
 export BUN_INSTALL="$HOME/.bun"
 
 export PATH="$WASMTIME_HOME/bin:$DENO_INSTALL/bin:$BUN_INSTALL/bin:$PATH"
-. "/home/youchan/.deno/env"
+. "${HOME}/.deno/env"
