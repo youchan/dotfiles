@@ -8,6 +8,8 @@ fi
 apt update -y
 apt install -y build-essential
 apt install -y libssl-dev zlib1g-dev
+apt install -y libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm
+apt install -y libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 apt install -y zsh vim-gtk3 neovim tmux snapd
 apt install -y fortune fortunes
 apt install -y fd-find fzf ripgrep zoxide 7zip

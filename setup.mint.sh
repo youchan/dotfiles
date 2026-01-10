@@ -12,6 +12,8 @@ if [ ! -d "$HOME/.config/vim/pack/minpac/opt" ]; then
   git clone https://github.com/k-takata/minpac.git $HOME/.config/vim/pack/minpac/opt/minpac
 fi
 
+
+
 cd "$HOME"; ln -s dotfiles/_vimrc .vimrc
 cd "$HOME"; ln -s dotfiles/_eskk .eskk
 cd "$HOME"; ln -s dotfiles/_zshenv .zshenv

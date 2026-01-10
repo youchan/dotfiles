@@ -5,6 +5,7 @@ augroup END
 let $CACHE = empty($XDG_CACHE_HOME) ? expand('$HOME/.cache') : $XDG_CACHE_HOME
 let $CONFIG = empty($XDG_CONFIG_HOME) ? expand('$HOME/.config') : $XDG_CONFIG_HOME
 let $DATA = empty($XDG_DATA_HOME) ? expand('$HOME/.local/share') : $XDG_DATA_HOME
+let PATH = expand('/usr/bin') . ":" . $PATH
 
 set clipboard=unnamedplus
 set tabstop=2
@@ -33,6 +34,8 @@ set laststatus=2
 
 set conceallevel=2
 
+let g:python3_host_prog = '/usr/bin/python3'
+
 set packpath^=~/.config/vim
 
 packadd minpac
@@ -45,7 +48,7 @@ let g:enable_bold_font = 1
 let g:enable_italic_font = 1
 set background=dark
 
-colorscheme tender
+colorscheme iceberg
 
 let b:match_words = "<if>:<end>,<begin>:<end>,<def>:<end>,<class>:<end>"
 

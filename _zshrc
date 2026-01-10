@@ -38,6 +38,8 @@ PYTHON_CONFIGURE_OPTS="--enable-shared"
 
 export NODE_PATH=$(npm root -g)
 
+export AGL_TOP=$HOME/Projects/KG/AGL
+
 WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
 EDITOR='vim'
 PROMPT=$'%m %#%{\e[m%}%'"{%} "
