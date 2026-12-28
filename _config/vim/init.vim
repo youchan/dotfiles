@@ -54,7 +54,7 @@ let b:match_words = "<if>:<end>,<begin>:<end>,<def>:<end>,<class>:<end>"
 " http://peryaudo.hatenablog.com/entry/20100505/1273048637
 if !has('gui_running')
     let g:eskk#directory = "~/.eskk"
-    let g:eskk#dictionary = { 'path': "~/.skk-jisyo", 'sorted': 0, 'encoding': 'euc-jp', }
+    let g:eskk#dictionary = { 'path': "~/.skk-jisyo", 'sorted': 0, 'encoding': 'utf-8', }
     let g:eskk#large_dictionary = { 'path': "~/.eskk/SKK-JISYO.L.utf8", 'sorted': 1, 'encoding': 'utf-8', }
     let g:eskk#enable_completion = 1
     let skk_use_face = 1

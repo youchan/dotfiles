@@ -48,3 +48,6 @@
 	required = true
 [credential]
 	helper = store
+[http]
+	lowSpeedLimit = 1000
+	lowSpeedTime = 600
