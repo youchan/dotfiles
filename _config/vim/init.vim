@@ -54,12 +54,8 @@ let b:match_words = "<if>:<end>,<begin>:<end>,<def>:<end>,<class>:<end>"
 " http://peryaudo.hatenablog.com/entry/20100505/1273048637
 if !has('gui_running')
     let g:eskk#directory = "~/.eskk"
-    let g:eskk#dictionary = { 'path': "~/.skk-jisyo", 'sorted': 0, 'encoding': 'euc-jp', }
-    let g:eskk#large_dictionary = { 'path': "~/.eskk/SKK-JISYO.L", 'sorted': 1, 'encoding': 'euc-jp', }
-    let g:eskk#sub_dictionaries = [
-      \ { 'path': "~/.eskk/SKK-JISYO.emoji.utf8", 'sorted': 2, 'encoding': 'utf-8' },
-      \ { 'path': "~/.eskk/SKK-JISYO.kaomoji.utf8", 'sorted': 3, 'encoding': 'utf-8' },
-    \]
+    let g:eskk#dictionary = { 'path': "~/.skk-jisyo", 'sorted': 0, 'encoding': 'utf-8', }
+    let g:eskk#large_dictionary = { 'path': "~/.eskk/SKK-JISYO.L.utf8", 'sorted': 1, 'encoding': 'utf-8', }
     let g:eskk#enable_completion = 1
     let skk_use_face = 1
 end
@@ -73,7 +69,7 @@ let g:auto_save_no_updatetime = 1
 "-----------------------------------------
 " markdown-vim
 "
-let g:markdown_fenced_languages = ['cpp', 'ruby', 'json']
+let g:markdown_fenced_languages = ['c', 'cpp', 'ruby', 'json']
 let g:gfm_syntax_emoji_conceal = 1
 
 "-----------------------------------------
@@ -92,12 +88,71 @@ let g:NERDDefaultAlign = 'left'
 let g:NERDCustomDelimiters = { 'vim': { 'left': '"' } }
 
 "-----------------------------------------
-" deoplete
-let g:deoplete#enable_at_startup = 1
+" for Yazi
+let g:yazi_replace_netrw = 1
 
-"-----------------------------------------
-" for ale
+function! s:GenerateTree() range
+    let l:lines = getline(a:firstline, a:lastline)
+    let l:len = len(l:lines)
+    let l:output = []
+    
+    " 各階層(depth)で「次に兄弟がいるか」を保持するフラグ配列
+    " 0: 自分がその階層の最後 (空白を入れる)
+    " 1: 次に兄弟がいる (│ を入れる)
+    let l:has_next_sibling = []
 
-let g:ale_linters = {
-\   'ruby': ['ruby'],
-\}
+    for i in range(l:len)
+        let l:line = l:lines[i]
+        let l:indent = len(matchstr(l:line, '^\s*'))
+        let l:depth = l:indent / 2
+        let l:content = substitute(l:line, '^\s*', '', '')
+
+        if l:depth == 0
+            call add(l:output, l:content)
+        else
+            " --- 1. 現在の階層が「最後」かどうか判定 ---
+            let l:is_last = 1
+            for j in range(i + 1, l:len - 1)
+                let l:next_indent = len(matchstr(l:lines[j], '^\s*'))
+                if l:next_indent == l:indent
+                    let l:is_last = 0
+                    break
+                elseif l:next_indent < l:indent
+                    break
+                endif
+            endfor
+
+            " 状態を更新
+            if len(l:has_next_sibling) < l:depth
+                call add(l:has_next_sibling, !l:is_last)
+            else
+                let l:has_next_sibling[l:depth - 1] = !l:is_last
+            endif
+
+            " --- 2. プレフィックス（縦線）の組み立て ---
+            let l:prefix = ""
+            for d in range(0, l:depth - 2)
+                if get(l:has_next_sibling, d, 0)
+                    let l:prefix .= "│   "
+                else
+                    let l:prefix .= "    "
+                endif
+            endfor
+
+            " --- 3. 枝の結合 ---
+            if l:is_last
+                call add(l:output, l:prefix . '└── ' . l:content)
+            else
+                call add(l:output, l:prefix . '├── ' . l:content)
+            endif
+        endif
+    endfor
+    
+    " バッファの書き換え
+    let l:cur_pos = getpos(".")
+    execute a:firstline . "," . a:lastline . "delete"
+    call append(a:firstline - 1, l:output)
+    call setpos(".", l:cur_pos)
+endfunction
+
+vnoremap <Leader>tr :call <SID>GenerateTree()<CR>

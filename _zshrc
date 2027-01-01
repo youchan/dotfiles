@@ -1,3 +1,5 @@
+# Add deno completions to search path
+if [[ ":$FPATH:" != *":/home/youchan/.zsh/completions:"* ]]; then export FPATH="/home/youchan/.zsh/completions:$FPATH"; fi
 autoload -Uz add-zsh-hook
 autoload -Uz colors; colors
 autoload -Uz vcs_info
@@ -32,6 +34,9 @@ export CLXOS="pbcopy"
 export GOPATH=$HOME/gocode
 
 export PYENV_ROOT="$HOME/.pyenv"
+PYTHON_CONFIGURE_OPTS="--enable-shared"
+
+export NODE_PATH=$(npm root -g)
 
 WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
 EDITOR='vim'
@@ -42,7 +47,9 @@ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
 
 export PATH="$HOME/google-cloud-sdk/bin:$PATH"
 
-eval "$(rbenv init -)"
+if which rbenv >/dev/null 2>&1; then
+  eval "$(rbenv init -)"
+fi
 
 if which hub >/dev/null 2>&1; then
   eval "$(hub alias -s)"
@@ -50,6 +57,10 @@ fi
 
 if which pyenv >/dev/null 2>&1; then
   eval "$(pyenv init -)"
+fi
+
+if which direnv >/dev/null 2>&1; then
+  eval "$(direnv hook zsh)"
 fi
 
 zstyle ':vcs_info:*' enable git
@@ -73,6 +84,7 @@ zstyle ':completion:*:*:git:*' script ~/.zsh/git-completion.bash
 fpath=(~/.zsh $fpath)
 
 autoload -Uz compinit && compinit
+autoload -U +X bashcompinit && bashcompinit
 
 function vp() {
     vim `find . -name "*.$1" | peco`
@@ -118,8 +130,38 @@ function propen() {
     local current_branch_name=$(git symbolic-ref --short HEAD | xargs ruby -ruri -e 'puts URI.escape(ARGV[0])')
     hub browse -- pull/${current_branch_name}
 }
-afetch
-echo
-fortune
 
 export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+
+if which terraform >/dev/null 2>&1; then
+  complete -o nospace -C /opt/homebrew/bin/terraform terraform
+fi
+
+if which afetch >/dev/null 2>&1; then
+  afetch
+fi
+
+if which fortune >/dev/null 2>&1; then
+  echo
+  fortune
+fi
+
+export PATH="$HOME/.yarn/bin:$HOME/.local/bin:$HOME/.config/yarn/global/node_modules/.bin:/opt/homebrew/opt/mysql@8.4/bin:$PATH"
+export LDFLAGS="-L/opt/homebrew/opt/mysql@8.4/lib"
+
+# wasmtime
+export WASMTIME_HOME="$HOME/.wasmtime"
+export PATH="$WASMTIME_HOME/bin:$PATH"
+
+# deno
+export DENO_INSTALL="$HOME/.deno"
+export PATH="$DENO_INSTALL/bin:$PATH"
+. "${HOME}/.deno/env"
+
+# bun completions
+[ -s "/Users/yo.osaki/.bun/_bun" ] && source "/Users/yo.osaki/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+. "/home/youchan/.deno/env"
